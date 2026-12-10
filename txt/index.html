@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOMORROW x TOGETHER</title>
+<style>
+/* ---------- Reset & base ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding-top: 44px;              /* space for the fixed navbar */
+  font-family: Verdana, "DejaVu Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #000;
+  background: #fff;
+}
+
+h3, h4, p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+img { display: block; width: 100%; }
+button, input { font-family: inherit; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  height: 44px;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  letter-spacing: 2.5px;
+}
+.navbar nav { display: flex; gap: 28px; }
+.navbar b { font-weight: 700; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  width: 100%;
+}
+.hero img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.hero-title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #fff;
+  font-size: 30px;
+  white-space: nowrap;
+}
+.hero-title .mark {
+  padding: 2px 14px;
+  background: #2a2a2a;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+.hero-title .name {
+  font-weight: 300;
+  letter-spacing: 3px;
+}
+
+/* ---------- Page content ---------- */
+.wrap {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 26px;
+}
+
+.wrap h3 {
+  padding: 54px 0 15px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid #eee;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+/* ---------- Projects ---------- */
+.grid {
+  column-count: 2;
+  column-gap: 14px;
+}
+.tile { 
+  position: relative;
+  height: auto;
+  aspect-ratio: auto;
+}
+.tile img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  display: block;
+}
+.tag {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  padding: 0 12px;
+  background: #000;
+  color: #fff;
+  font-size: 13px;
+  line-height: 26px;
+}
+
+/* ---------- About ---------- */
+#about { margin-top: 8px; }
+#about > p { line-height: 1.3; }
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 30px;
+}
+.team img {
+  height: auto;
+}
+.team h4 {
+  margin-top: 9px;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 26px;
+}
+.role {
+  margin-top: 8px;
+  color: #888;
+  font-size: 13px;
+}
+.bio {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 17px;
+}
+.btn {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin-top: 12px;
+  border: 0;
+  background: #f1f1f1;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+/* ---------- Contact ---------- */
+#contact { margin-top: 16px; }
+#contact h3 { margin-bottom: 8px; }
+
+.intro { font-size: 12px; }
+
+form { margin-top: 12px; }
+input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin-bottom: 13px;
+  padding: 0 12px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  background: #fff;
+  font-size: 12px;
+}
+input::placeholder { color: #777; }
+input:focus { outline: 2px solid #000; outline-offset: 1px; }
+
+.send {
+  width: 120px;
+  height: 30px;
+  margin-top: 26px;
+  border: 0;
+  background: #000;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ---------- Map & footer ---------- */
+.map { margin-top: 38px; }
+.map img {
+  height: 550px;
+  object-fit: cover;
+}
+
+footer {
+  margin-top: 6px;
+  height: 48px;
+  background: #000;
+  color: #fff;
+  font-size: 12px;
+  line-height: 48px;
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  .grid, .team { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .grid, .team { grid-template-columns: 1fr; }
+  .hero-title { font-size: 22px; }
+}
+</style>
+</head>
+<body>
+<header class="navbar">
+  <a href="#"><b>TOMORROW x TOGETHER</b> Page</a>
+  <nav><a href="#photos">Photos</a><a href="#members">Members</a></nav>
+</header>
+
+<div class="hero">
+  <img src="pic/txt.jpg" alt="TOMORROW x TOGETHER group photo">
+  <div class="hero-title">
+    <img src="pic/TXT-Logo-2019.jpg.png" alt="TXT Logo" width="20" height="20">
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="photos">
+    <h3>Photos</h3>
+    <div class="grid">
+<div class="tile"><span class="tag">Deja Vu</span><img src="pic/txt1.jpg"></div>
+<div class="tile"><span class="tag">Beautiful Strangers</span><img src="pic/txt2.jpg"></div>
+<div class="tile"><span class="tag">Setsuna Hanabi</span><img src="pic/txt3.jpg"></div>
+<div class="tile"><span class="tag">Stick With You</span><img src="pic/txt4.jpg"></div>
+<div class="tile"><span class="tag">Thursday's Child</span><img src="pic/txt5.jpg"></div>
+<div class="tile"><span class="tag">Angel Bite</span><img src="pic/txt6.jpg"></div>
+    </div>
+  </section>
+
+  <section id="members">
+    <h3>Members</h3>
+    <p>TOMORROW X TOGETHER—made up of Yeonjun, Beomgyu, Soobin, Taehyun, and Hueningkai—brings together distinct vocal colors, sharp choreography, and a shared storytelling identity across every era. Each member contributes a recognizable stage presence and creative voice, balancing high-energy performances with emotional depth that connects with fans worldwide.</p>
+    <div class="team">
+<article><img src="pic/yeonjun.jpg" alt="Yeonjun"><h4>Yeonjun</h4><p class="role">Singer, Rapper</p><p class="bio">Known for expressive stage control, sharp dancing, and versatile rap and vocal delivery that anchors high-intensity tracks.</p></article>
+<article><img src="pic/beomgyu.jpg" alt="Beomgyu"><h4>Beomgyu</h4><p class="role">Singer, Dancer</p><p class="bio">Known for his dynamic stage presence and versatile performance skills.</p></article>
+<article><img src="pic/soobin.jpg" alt="Soobin"><h4>Soobin</h4><p class="role">Singer, Rapper</p><p class="bio">Recognized for his smooth vocals and charismatic stage persona.</p></article>
+<article><img src="pic/taehyun.jpg" alt="Taehyun"><h4>Taehyun</h4><p class="role">Singer, Dancer</p><p class="bio">Appreciated for his powerful voice and captivating dance moves.</p></article>
+<article><img src="pic/hueningkai.jpg" alt="Hueningkai"><h4>Hueningkai</h4><p class="role">Singer, Dancer</p><p class="bio">Celebrated for his unique vocal style and energetic performances.</p></article>
+    </div>
+  </section>
+
+  <div class="map"><img src="pic/txt_group_photo.jpg" alt="TXT Photo Group"></div>
+</main>
+</body>
+</html>
